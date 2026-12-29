@@ -19,12 +19,11 @@ knitr::opts_chunk$set(
 library(dplyr)
 ```
 
-<br/>
-
-<img align="right" height="32px" src="https://www.kela.fi/image/layout_set_logo?img_id=2174196&t=1585229282595">
-
 # Reseptilääkkeiden ostot ATC-luokituksen mukaisesti
 
+> **Huom! Tämä GitHub-tietovarasto on arkistoitu eikä sitä enää päivitetä.**
+> Ajantasainen aineisto on saatavilla osoitteesta
+> <https://laaketieto.tietotarjotin.fi/reseptilaakkeet/>.
 
 ## Aineiston kuvaus
                            
@@ -32,11 +31,11 @@ Sairausvakuutus maksaa korvausta niiden reseptilääkkeiden kustannuksista, joil
 
 Aineistosta on poistettu ne lääkeaineet, joita on yhtenä tai useampana viikkona ostanut alle 10 henkilöä.
 
-Aineistossa on mukana tarkastelujakson aikana ostettujen, apteekkien välityksellä korvattujen lääkkeiden ja vastaavien valmisteiden tiedot atc-luokan ja sairaanhoitopiirin mukaan viikkotasolla sisältäen seuraavat muuttujat:
+Aineistossa on mukana tarkastelujakson aikana ostettujen, apteekkien välityksellä korvattujen lääkkeiden ja vastaavien valmisteiden tiedot atc-luokan ja hyvinvointialueen mukaan viikkotasolla sisältäen seuraavat muuttujat:
 
 ```{r, echo = FALSE}
-meta <- readr::read_csv2('https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/metadata_viikko_hva.csv')
-meta %>% distinct(CODE,NAME,DESCRIPTION,CLASS) %>% 
+meta <- readr::read_csv2("metadata_viikko_hva.csv")
+meta %>% distinct(CODE, NAME, DESCRIPTION, CLASS) %>% 
   arrange(CODE) %>% 
   knitr::kable()
 ```
@@ -50,41 +49,45 @@ Klikkaa linkistä hiiren oikealla näppäimellä ja valitse "tallenna linkki nim
 
 Itse data on pilkottu vuosittaisiin tiedostoihin
 
-- Lataa <a href="https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/data_viikko_hva_2019.csv" download="data_viikko_hva_2019.csv">data_viikko_hva_2019.csv</a>
-- Lataa <a href="https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/data_viikko_hva_2020.csv" download="data_viikko_hva_2020.csv">data_viikko_hva_2020.csv</a>
-- Lataa <a href="https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/data_viikko_hva_2021.csv" download="data_viikko_hva_2021.csv">data_viikko_hva_2021.csv</a>
+```{r, echo = FALSE, results = "asis"}
+tiedostot <- c(
+  sort(list.files(pattern = "^data_viikko_hva_[0-9]{4}\\.csv$")),
+  "metadata_viikko_hva.csv"
+)
+for (tiedosto in tiedostot) {
+  cat(sprintf(
+    "- Lataa <a href=\"https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/%s\" download=\"%s\">%s</a>\n",
+    tiedosto, tiedosto, tiedosto
+  ))
+}
+```
 
-- Lataa <a href="https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/metadata_viikko_hva.csv" download="metadata_viikko_hva.csv">metadata_viikko_hva.csv</a>
-
-Aineisto päivittyy kerran viikossa keskiviikkoaamuisin.
+Aineistoa päivitettiin kerran viikossa keskiviikkoaamuisin. Tämä varasto on
+arkistoitu, ja ajantasainen aineisto on saatavilla osoitteesta
+<https://laaketieto.tietotarjotin.fi/reseptilaakkeet/>.
 
 ## Käyttöesimerkki R-kielellä
+
+Alla oleva esimerkki lukee tiedostot työhakemistosta, johon tämä varasto on
+kloonattu (tai ladatut tiedostot tallennettu).
 
 **Datojen lataaminen**
 
 ```{r, eval = TRUE}
-df <- bind_rows(
-  readr::read_csv2('https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/data_viikko_hva_2019.csv'),
-  readr::read_csv2('https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/data_viikko_hva_2020.csv'),
-  readr::read_csv2('https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/data_viikko_hva_2021.csv'),
-  readr::read_csv2('https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/data_viikko_hva_2022.csv'),
-  readr::read_csv2('https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/data_viikko_hva_2023.csv'),
-  readr::read_csv2('https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/data_viikko_hva_2024.csv'),
-  readr::read_csv2('https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/data_viikko_hva_2025.csv'),
-  readr::read_csv2('https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/data_viikko_hva_2026.csv')
-)
+data_files <- sort(list.files(pattern = "^data_viikko_hva_[0-9]{4}\\.csv$"))
+df <- bind_rows(lapply(data_files, readr::read_csv2))
 head(df)
 ```
 
 
 ```{r, eval = TRUE}
-meta <- readr::read_csv2('https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/metadata_viikko_hva.csv')
+meta <- readr::read_csv2("metadata_viikko_hva.csv")
 head(meta)
 ```
 
 **Viivakuvio ATC-luokasta `R`**
 
-```{r, fig.width=9, fig.height=9}
+```{r fig-atc-r, fig.width=9, fig.height=9}
 library(ggplot2)
 library(dplyr)
 options(scipen = 999)
@@ -107,9 +110,7 @@ ggplot(dat, aes(x = viikko, y = arvo, color = factor(vuosi))) +
              y = NULL,
              title = unique(dat$atc_selite_fi),
              x = "Viikko") +
-        scale_fill_manual(values = c('#e41a1c','#377eb8','#4daf4a')) +
-        scale_color_manual(values = c('#e41a1c','#377eb8','#4daf4a')) +
-        theme_light(base_family = "PT Sans") +
+        theme_light() +
         theme(legend.position = "top", 
               panel.grid.minor = element_blank()) +
         scale_y_continuous(labels = function(x) format(x, big.mark = " ",
@@ -118,37 +119,42 @@ ggplot(dat, aes(x = viikko, y = arvo, color = factor(vuosi))) +
 ```
 
 
-**Kartta sairaanhoitopiireittäisistä ostomääristä viikolla 12 ATC-luokassa `R`**
+**Kartta hyvinvointialueittaisista ostomääristä viimeisimmältä viikolta ATC-luokassa `R`**
 
-```{r, fig.width=11, fig.height=6}
+```{r fig-kartta-r, fig.width=11, fig.height=6}
 library(geofi)
+viimeisin_vuosi <- max(df$VUOSI, na.rm = TRUE)
+viimeisin_viikko <- max(df$VIIKKO[df$VUOSI == viimeisin_vuosi], na.rm = TRUE)
+
 dat <- df %>% 
   filter(ALUEKOODI != 99,
-         VIIKKO == 12,
+         VUOSI == viimeisin_vuosi,
+         VIIKKO == viimeisin_viikko,
          ATC_KOODI == "R") %>% 
-  select(-VAR_N_OSTOT,-VAR_N_HENKILOT,-UPDATED) %>% 
-  left_join(meta, by = c("ATC_KOODI" = "CODE")) %>% 
-  setNames(tolower(names(.))) 
+  select(-VAR_N_OSTOT, -VAR_N_HENKILOT, -UPDATED)
 
-# Haetaan kuntadata ja aggregoidaan se sairaanhoitopiiritasolle
+# Haetaan kuntadata ja aggregoidaan se hyvinvointialuetasolle
 muni <- get_municipalities()
 shp <- muni %>% 
-  group_by(sairaanhoitop_code) %>% 
+  group_by(hyvinvointialue_code) %>% 
   summarise()
 
-mapd <- left_join(shp,dat, by = c("sairaanhoitop_code" = "aluekoodi"))
+mapd <- left_join(shp, dat, by = c("hyvinvointialue_code" = "ALUEKOODI")) %>% 
+  setNames(tolower(names(.)))
 
-ggplot(mapd, aes(fill = var_kustannus, label = paste0(aluenimi_fi,"\n", var_kustannus ))) +
+ggplot(mapd, aes(fill = var_kustannus, label = paste0(aluenimi_fi, "\n", var_kustannus))) +
   geom_sf(color = alpha("white", 1/3)) +
   scale_fill_viridis_b() +
-  theme_minimal(base_family = "PT Sans") +
-  geom_sf_label(size = 3, color = "white", alpha = .7, family = "PT Sans") +
-  facet_wrap(~vuosi) +
+  theme_minimal() +
+  geom_sf_label(size = 3, color = "white", alpha = .7) +
   theme(axis.text = element_blank(),
-           axis.title = element_blank(),
-           panel.grid = element_blank()) +
-  labs(title = "ATC-luokan R (Hengityselinten sairauksien lääkkeet) kustannusten \nprosentuaalinen ero 2019 vs. 2020 viikolla 12",
-       fill = "%")
+        axis.title = element_blank(),
+        panel.grid = element_blank()) +
+  labs(title = sprintf(
+         "ATC-luokan R (Hengityselinten sairauksien lääkkeet) kustannukset hyvinvointialueittain vuonna %s, viikko %s",
+         viimeisin_vuosi, viimeisin_viikko
+       ),
+       fill = "€")
 
 ```
 
