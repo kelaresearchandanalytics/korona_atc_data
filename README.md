@@ -1,8 +1,8 @@
 
 # Reseptilääkkeiden ostot ATC-luokituksen mukaisesti
 
-> **Huom! Tämä GitHub-tietovarasto on arkistoitu eikä sitä enää
-> päivitetä.** Ajantasainen aineisto on saatavilla osoitteesta
+> **Huom! Tämä GitHub-tietovarasto on arkistoitu 29.12.2026 eikä sitä
+> enää päivitetä.** Ajantasainen aineisto on saatavilla osoitteesta
 > <https://laaketieto.tietotarjotin.fi/reseptilaakkeet/>.
 
 ## Aineiston kuvaus
