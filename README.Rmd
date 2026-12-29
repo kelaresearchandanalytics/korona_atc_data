@@ -35,7 +35,7 @@ Aineistosta on poistettu ne lääkeaineet, joita on yhtenä tai useampana viikko
 Aineistossa on mukana tarkastelujakson aikana ostettujen, apteekkien välityksellä korvattujen lääkkeiden ja vastaavien valmisteiden tiedot atc-luokan ja sairaanhoitopiirin mukaan viikkotasolla sisältäen seuraavat muuttujat:
 
 ```{r, echo = FALSE}
-meta <- readr::read_csv2('https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/metadata_viikko.csv')
+meta <- readr::read_csv2('https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/metadata_viikko_hva.csv')
 meta %>% distinct(CODE,NAME,DESCRIPTION,CLASS) %>% 
   arrange(CODE) %>% 
   knitr::kable()
@@ -50,10 +50,11 @@ Klikkaa linkistä hiiren oikealla näppäimellä ja valitse "tallenna linkki nim
 
 Itse data on pilkottu vuosittaisiin tiedostoihin
 
-- Lataa <a href="https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/data_viikko_2019.csv" download="data_viikko_2019.csv">data_viikko_2019.csv</a>
-- Lataa <a href="https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/data_viikko_2020.csv" download="data_viikko_2020.csv">data_viikko_2020.csv</a>
-- Lataa <a href="https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/data_viikko_2021.csv" download="data_viikko_2021.csv">data_viikko_2021.csv</a>
-- Lataa <a href="https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/metadata_viikko.csv" download="metadata_viikko.csv">metadata_viikko.csv</a>
+- Lataa <a href="https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/data_viikko_hva_2019.csv" download="data_viikko_hva_2019.csv">data_viikko_hva_2019.csv</a>
+- Lataa <a href="https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/data_viikko_hva_2020.csv" download="data_viikko_hva_2020.csv">data_viikko_hva_2020.csv</a>
+- Lataa <a href="https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/data_viikko_hva_2021.csv" download="data_viikko_hva_2021.csv">data_viikko_hva_2021.csv</a>
+
+- Lataa <a href="https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/metadata_viikko_hva.csv" download="metadata_viikko_hva.csv">metadata_viikko_hva.csv</a>
 
 Aineisto päivittyy kerran viikossa keskiviikkoaamuisin.
 
@@ -63,16 +64,21 @@ Aineisto päivittyy kerran viikossa keskiviikkoaamuisin.
 
 ```{r, eval = TRUE}
 df <- bind_rows(
-  readr::read_csv2('https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/data_viikko_2019.csv'),
-  readr::read_csv2('https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/data_viikko_2020.csv'),
-  readr::read_csv2('https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/data_viikko_2021.csv')
+  readr::read_csv2('https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/data_viikko_hva_2019.csv'),
+  readr::read_csv2('https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/data_viikko_hva_2020.csv'),
+  readr::read_csv2('https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/data_viikko_hva_2021.csv'),
+  readr::read_csv2('https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/data_viikko_hva_2022.csv'),
+  readr::read_csv2('https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/data_viikko_hva_2023.csv'),
+  readr::read_csv2('https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/data_viikko_hva_2024.csv'),
+  readr::read_csv2('https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/data_viikko_hva_2025.csv'),
+  readr::read_csv2('https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/data_viikko_hva_2026.csv')
 )
 head(df)
 ```
 
 
 ```{r, eval = TRUE}
-meta <- readr::read_csv2('https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/metadata_viikko.csv')
+meta <- readr::read_csv2('https://github.com/kelaresearchandanalytics/korona_atc_data/raw/master/metadata_viikko_hva.csv')
 head(meta)
 ```
 
